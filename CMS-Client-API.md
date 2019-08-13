@@ -259,11 +259,12 @@ To get a list of sites, use the following endpoint:
 `http://<cms domain>/api/client/site`
 
 ##### Accepted parameters
-* __required__ (one of the following is required)
+* __required__ (one of the following)
     * `site` - _String_ or _Array_ of _String_ slug(s) of the site to filter to.
     * `id` - _Int_ id of site - useful if you only want to get details of a single site.
     * `title` - _String_ title of site.  useful for searches, as this accepts incomplete titles and returns all matches.
     * `customer_id` - _Int_ id of site.
+    * `site_ids` - _Array_ list of site ids (_Int_) to filter to.
 * __optional__
     * `page` - _Int_ current page of listings.  pages begin at '1'.
     * `per_page` - _Int_ number of sites to display per page.  max is 100, defaults to 25.
@@ -300,8 +301,9 @@ To get a list of sections, use the following endpoint:
 `http://<cms domain>/api/client/section`
 
 ##### Accepted parameters
- * __required__
+ * __required__ (one of the following)
    * `site` - slug of site to filter to.
+   * `section_ids` - _Array_ list of section ids (_Int_) to filter to.
  * __optional__
    * `page` - current page of listings.  pages begin at '1'
    * `per_page` - number of broadcasts to display per page.  max 50, defaults to 25.
@@ -401,6 +403,7 @@ The endpoint for the call is:
 matches.
    * `section_id` - id of section to assign broadcast to.  will default to 'General'.
    * `expected_duration` - expected duration of broadcast in seconds
+   * `default_video_source` - id of the video source you wish to schedule the broadcast for
 
 _note that any fields provided that are not in the list or approved by the database will be ignored_
 
@@ -472,7 +475,7 @@ The endpoint for the call is:
    * `site` - slug of site to assign broadcast to.  note that if the api user does not have permission to create broadcasts on the given site, an error will be produced.
    * `id` - id of the broadcast that you wish to delete
 
-<span style="color:#FAA; background:#000; padding:9px; border:1px solid #faa; border-radius:5px;">__Note that this operation cannot be undone.  Deleting a broadcast will also delete any archived video content attached to it.__</span>
+__Note that this operation cannot be undone.  Deleting a broadcast will also delete any archived video content attached to it.__
 
 ##### Response object
  * `success` - true or false depending on data provided
