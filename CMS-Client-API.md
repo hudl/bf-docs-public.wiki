@@ -11,6 +11,7 @@ All API Endpoints that start with `http://<cms domain>/api/client/`
     + [Listing Sites](#markdown-header-listing-sites)
     + [Listing Sections](#markdown-header-listing-sections)
     + [Listing Playlists](#markdown-header-listing-playlists)
+    + [Listing Video Sources](#markdown-header-listing-video-sources)
 + [Supported Write Requests](#markdown-header-supported-write-requests)
     + [Broadcasts](#markdown-header-broadcasts)
     + [Sections](#markdown-header-sections)
@@ -367,6 +368,45 @@ To get a list of playlists, use the following endpoint:
    * `section_id` - id of section that playlist is assigned to.
    * `title` - title of playlist.
    * `description` - description of playlist.
+
+### Listing Video Sources
+To get a list of video sources, use the following endpoint:
+`http://<cms domain>/api/client/videoSource`
+
+##### Returned object
+ * `id` - id of the video source.
+ * `serial_number` - Serial number of the video source.
+ * `description` - Description of the video source.
+ * `date_registered` - Date the video source was registered.
+ * `chat_room_jid` - Chat information.
+
+### Listing Video Sources By Broadcast
+To get a list of video sources, use the following endpoint:
+`http://<cms domain>/api/client/videoSource/findByBroadcast?id=<broadcast_id>`
+
+##### Accepted parameters
+   * `id` - id of the broadcast you would like to search for.
+
+##### Returned object
+ * `id` - id of the video source.
+ * `serial_number` - Serial number of the video source.
+ * `description` - Description of the video source.
+ * `date_registered` - Date the video source was registered.
+ * `chat_room_jid` - Chat information.
+
+### Listing Video Sources By Serial Number
+To get a list of video sources, use the following endpoint:
+`http://<cms domain>/api/client/videoSource/findBySerialNumber?serial_number=<serial_number>`
+
+##### Accepted parameters
+   * `serial_number` - Serial number of the video source you would like to search for.
+
+##### Returned object
+ * `id` - id of the video source.
+ * `serial_number` - Serial number of the video source.
+ * `description` - Description of the video source.
+ * `date_registered` - Date the video source was registered.
+ * `chat_room_jid` - Chat information.
 
 ***
 ## Supported write requests
