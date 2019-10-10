@@ -186,6 +186,8 @@ To get a list of broadcasts, use the following endpoint:
         - 2 - Live (Broadcasts that are streaming or stopped)
         - 4 - On-Demand (Broadcasts that are archived)
         Combine bitflag values for multiple filters (e.g. _3_ includes both Upcoming and Live broadcasts)
+    *   `default_video_source` - _Int_ requesting the video source(s) you would like to see broadcasts for. Defaults to null.
+
 
 ##### Returned object
 *   `list` - _String_ Type of list.  Allowed values are 'all', 'archived', 'scheduled' or 'upcoming', 'upcoming_or_streaming', 'streaming' or 'live'.  Depends on original request.
@@ -245,6 +247,7 @@ To get a list of broadcasts, use the following endpoint:
     *   `shared_sites` - _Array_ list of site slugs (_String_) of sites that this broadcast is shared with
     *   `download_url` - _String_ url to start the download process (blank if video is not available for download)
     *   `require_login` - _String_ whether the broadcast requires login (or is PPV). Expected values: "no", "login", "ppv"
+    *   `default_video_source` - _Int_ video source the broadcast is associated with. 
     *   `shared` - _Boolean_ whether the broadcast is shared to one or more other sites
 *   `num_deleted` - _Int_ total number of broadcasts deleted given in the results. Doesn't appear in return results if include_deletions is false.
 *   `deleted_page` - _Int_ current page number of deleted broadcast results. Doesn't appear in return results if include_deletions is false.
@@ -400,6 +403,20 @@ To get a list of video sources, use the following endpoint:
 
 ##### Accepted parameters
    * `serial_number` - Serial number of the video source you would like to search for.
+
+##### Returned object
+ * `id` - id of the video source.
+ * `serial_number` - Serial number of the video source.
+ * `description` - Description of the video source.
+ * `date_registered` - Date the video source was registered.
+ * `chat_room_jid` - Chat information.
+
+### Listing Video Sources By Site
+To get a list of video sources, use the following endpoint:
+`http://<cms domain>/api/client/videoSource/findBySite?site_id=<site_id>`
+
+##### Accepted parameters
+   * `site_id` - id of the site you would like to see the associated video sources for.
 
 ##### Returned object
  * `id` - id of the video source.
