@@ -381,6 +381,7 @@ To get a list of video sources, use the following endpoint:
  * `serial_number` - Serial number of the video source.
  * `description` - Description of the video source.
  * `date_registered` - Date the video source was registered.
+ * `live_view_embed` - URL for live view.
  * `chat_room_jid` - Chat information.
 
 ### Listing Video Sources By Broadcast
@@ -395,6 +396,7 @@ To get a list of video sources, use the following endpoint:
  * `serial_number` - Serial number of the video source.
  * `description` - Description of the video source.
  * `date_registered` - Date the video source was registered.
+ * `live_view_embed` - URL for live view.
  * `chat_room_jid` - Chat information.
 
 ### Listing Video Sources By Serial Number
@@ -409,6 +411,7 @@ To get a list of video sources, use the following endpoint:
  * `serial_number` - Serial number of the video source.
  * `description` - Description of the video source.
  * `date_registered` - Date the video source was registered.
+ * `live_view_embed` - URL for live view.
  * `chat_room_jid` - Chat information.
 
 ### Listing Video Sources By Site
@@ -423,6 +426,7 @@ To get a list of video sources, use the following endpoint:
  * `serial_number` - Serial number of the video source.
  * `description` - Description of the video source.
  * `date_registered` - Date the video source was registered.
+ * `live_view_embed` - URL for live view.
  * `chat_room_jid` - Chat information.
 
 ***
