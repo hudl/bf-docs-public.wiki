@@ -12,10 +12,12 @@ All API Endpoints that start with `http://<cms domain>/api/client/`
     + [Listing Sections](#markdown-header-listing-sections)
     + [Listing Playlists](#markdown-header-listing-playlists)
     + [Listing Video Sources](#markdown-header-listing-video-sources)
+    + [Listing Video Source Schedules](#markdown-header-listing-video-source-schedules)
 + [Supported Write Requests](#markdown-header-supported-write-requests)
     + [Broadcasts](#markdown-header-broadcasts)
     + [Sections](#markdown-header-sections)
     + [Playlists](#markdown-header-playlists)
+    + [Video Source Schedules](#markdown-header-video-source-schedules)
 
 ***
 ## Authentication
@@ -102,6 +104,8 @@ _note - all requests require the api key and signature to be supplied.  other re
 + [Listing Sites](#markdown-header-listing-sites)
 + [Listing Sections](#markdown-header-listing-sections)
 + [Listing Playlists](#markdown-header-listing-playlists)
++ [Listing Video Sources](#markdown-header-listing-video-sources)
++ [Listing Video Source Schedules](#markdown-header-listing-video-source-schedules)
 
 ### Account Info
 Sometimes, you may need to query the api to check what sites you have access to.  to do this, hit the following endpoint:
@@ -429,11 +433,42 @@ To get a list of video sources, use the following endpoint:
  * `live_view_embed` - URL for live view.
  * `chat_room_jid` - Chat information.
 
+### Listing Video Source Schedules
+To get a list of video source schedules, use the following endpoint:
+`http://<cms domain>/api/client/videoSource_schedule`
+
+##### Returned object
+ * `id` - Int id of the video source schedule.
+ * `broadcast_title_template` - String Title to be used for any broadcast created during the scheduled time.
+ * `date` - DateTime object for the scheduled start.
+ * `expected_duration` - Estimated run time of the scheduled event.
+ * `site_id` - Int site id of the site that will own the broadcast.
+ * `video_source_id` - Int ID for the video source that needs to stream the event.
+ * `section_id` -  Int section id broadcast will be assigned to
+ * `game_detection_enabled` - Bool for turning individual game detection on or off.
+ * `production_automation_enabled` - Bool for turning automated production on or off.
+ * `end_mode` - Enum (game_detection or schedule) to decide when the video source should stop streaming.
+ * `date_span` - DateTime only used if sorted by a date range and will return the sorted range.
+ * `broadcasts` - Array of broadcast objects associated with the schedule:
+    * `broadcast_id` - id of the broadcast.
+    * `video_source_schedule_id` - id of the video source schedule.
+
+### Listing Video Source Schedule's Current Broadcast
+To get a list of video source schedules, use the following endpoint:
+`http://<cms domain>/api/client/videoSource_schedule/currentBroadcast?id=<videoSource_schedule_id>`
+
+##### Returned object If Streaming
+ * `id` - Int id of current broadcast.
+
+##### Returned object If Not Streaming
+ * `message` - String Message stating that the currently scheduled broadcast is unavailable.
+
 ***
 ## Supported write requests
 + [Broadcasts](#markdown-header-broadcasts)
 + [Sections](#markdown-header-sections)
 + [Playlists](#markdown-header-playlists)
++ [Video Source Schedules](#markdown-header-video-source-schedules)
 
 ### Broadcasts
 + [Create](#markdown-header-create-new-broadcast)
@@ -600,3 +635,98 @@ The endpoint for the call is:
    * `errors` - list of errors that should be corrected before the broadcast can be deleted.
 
 _you will be able to get the resultant images by executing a request to the [List Broadcast](#markdown-header-listing-broadcasts) api call.  Get the specific broadcast by supplying the `id` of the broadcast._
+
+### Video Source Schedules
++ [Create](#markdown-header-create-new-video-source-schedule)
++ [Update](#markdown-header-update-existing-video-source-schedule)
++ [Delete](#markdown-header-delete-existing-video-source-schedule)
+
+#### Create new video source schedule
+Creating a new video source schedule requires that the information passed to the api be in POST rather than GET.  note that the api_key and signature are still passed via GET (see section above about [signature generation](#markdown-header-signature-generation)), and that the post body should contain a json formatted string with the parameters to set to the new video source schedule.
+
+The endpoint for the call is:
+`http://<cms domain>/api/client/videoSource_Schedule/create`
+
+##### Accepted parameters
+ * __required__
+   * `site` - id or slug of site to assign broadcast to.  note that if the api user does not have permission, an error will be produced.
+   * `broadcast_title_template` - title of the broadcasts created by the video source schedule.
+   * `date` - dateTime you would like the schedule to start streaming.
+   * `expected_duration` - expected amount of time (in seconds) the camera should be streaming on the scheduled day.
+   * `video_source_id` - id of the video source the schedule needs to be set for.
+   * `section` - id or title of the section the broadcasts created should be listed under.
+   * `game_detection_enabled` - boolean, default true, for whether individual game detection should be turned on for the scheduled event.
+   * `end_mode` - string. Either "game_detection", which will allow the camera to detect the end of the last game and shut off, or "schedule", which will shut the camera off after the expected duration.
+   * `production_automation_enabled` - boolean, default true, for whether you would like the automated production truck to run on this video source for this scheduled time.
+
+
+_note that any fields provided that are not in the list or approved by the database will be ignored_
+
+##### Response object
+ * if creation is successful:
+   * `Video Source Schedule Created Successfully.` - message shown if the schedule was successfully created.
+   * `Video Source Schedule:` - video source schedule object.
+       * `id` - Int id of the video source schedule.
+       * `broadcast_title_template` - String Title to be used for any broadcast created during the scheduled time.
+       * `date` - DateTime object for the scheduled start.
+       * `expected_duration` - Estimated run time of the scheduled event in seconds.
+       * `site_id` - Int site id of the site that will own the broadcast.
+       * `video_source_id` - Int ID for the video source that needs to stream the event.
+       * `section_id` -  Int section id broadcast will be assigned to
+       * `game_detection_enabled` - Bool for turning individual game detection on or off.
+       * `production_automation_enabled` - Bool for turning automated production on or off.
+       * `end_mode` - Enum (game_detection or schedule) to decide when the video source should stop streaming.
+ * if creation is unsuccessful:
+   'exception' - error message stating why the schedule was not created. 
+
+#### Update existing video source schedule
+Updating an existing video source schedule requires that the information passed to the api be in POST rather than GET. note that the api_key and signature are still passed via GET (see section above about [signature generation](#markdown-header-signature-generation)), and that the post body should contain a json formatted string with the parameters to set to the video source schedule.
+
+The endpoint for the call is:
+`http://<cms domain>/api/client/videoSource_Schedule/update`
+
+##### Accepted parameters
+ * __required__
+   * `site` - id or slug of site to assign broadcast to.  note that if the api user does not have permission to create broadcasts on the given site, an error will be produced.
+   * `id` - id of the schedule that you wish to update
+ * __optional__ - _these fields will not be modified in any way if not passed_
+   * `broadcast_title_template` - title of the broadcasts created
+   * `date` - dateTime of schedule start.
+   * `section` - id or title of section to assign created broadcasts to.
+   * `expected_duration` - expected duration of schedule in seconds.
+
+##### Response object
+ * if creation is successful:
+   * `Video Source Schedule <video_source_schedule_id> Updated.` - message shown if the schedule was successfully updated.
+   * `Video Source Schedule:` - video source schedule object.
+       * `id` - Int id of the video source schedule.
+       * `broadcast_title_template` - String Title to be used for any broadcast created during the scheduled time.
+       * `date` - DateTime object for the scheduled start.
+       * `expected_duration` - Estimated run time of the scheduled event in seconds.
+       * `site_id` - Int site id of the site that will own the broadcast.
+       * `video_source_id` - Int ID for the video source that needs to stream the event.
+       * `section_id` -  Int section id broadcast will be assigned to
+       * `game_detection_enabled` - Bool for turning individual game detection on or off.
+       * `production_automation_enabled` - Bool for turning automated production on or off.
+       * `end_mode` - Enum (game_detection or schedule) to decide when the video source should stop streaming.
+ * if update is unsuccessful:
+   'exception' - error message stating why the schedule was not updated.
+
+#### Delete existing video source schedule
+Deleting an existing video source schedule requires that the information passed to the api be in POST rather than GET.  note that the api_key and signature are still passed via GET (see section above about [signature generation](#markdown-header-signature-generation)), and that the post body should contain a json formatted string with the parameters to set to the video source schedule.
+
+The endpoint for the call is:
+`http://<cms domain>/api/client/videoSource_Schedule/delete`
+
+##### Accepted parameters
+ * __required__
+   * `site` - slug of site to assign schedule to.  note that if the api user does not have permission to create schedules on the given site, an error will be produced.
+   * `id` - id of the schedule that you wish to delete
+
+__Note that this operation cannot be undone.__
+
+##### Response object
+ * if schedule is successfully deleted:
+   * `Deleted Video Source Schedule <video_source_schedule_id>.` - message shown if the schedule was successfully deleted.
+ * if deletion fails:
+   * `errors` - error message.
