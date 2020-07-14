@@ -437,6 +437,11 @@ To get a list of video sources, use the following endpoint:
 To get a list of video source schedules, use the following endpoint:
 `http://<cms domain>/api/client/videoSource_schedule`
 
+##### Accepted parameters
+   * `id` - ID of the video source schedule.
+   * `site` - ID or SLUG of site related to the video source schedule.
+   * `video_source_id` - ID of the video source related to the schedule.
+
 ##### Returned object
  * `id` - Int id of the video source schedule.
  * `broadcast_title_template` - String Title to be used for any broadcast created during the scheduled time.
