@@ -438,25 +438,56 @@ To get a list of video source schedules, use the following endpoint:
 `http://<cms domain>/api/client/videoSource_schedule`
 
 ##### Accepted parameters
-   * `id` - ID of the video source schedule.
-   * `site` - ID or SLUG of site related to the video source schedule.
-   * `video_source_id` - ID of the video source related to the schedule.
+   * `id` - Id of the video source schedule you would like to search for.
+   * `site` - Id or Slug of the site you would like the video source schedules for.
+   * `customer` - Id for the customer you would like the video source schedules for.
+   * `video_source_id` - Id of the video source you would like the video source schedules for.
+   * `broadcast_title_template` - Title or partial title of the video source schedule.
+   * `date_span` - Date span you would like to return the schedule list for.
 
 ##### Returned object
  * `id` - Int id of the video source schedule.
  * `broadcast_title_template` - String Title to be used for any broadcast created during the scheduled time.
- * `date` - DateTime object for the scheduled start.
  * `expected_duration` - Estimated run time of the scheduled event.
- * `site_id` - Int site id of the site that will own the broadcast.
  * `video_source_id` - Int ID for the video source that needs to stream the event.
+ * `date` - DateTime object for the scheduled start.
+ * `timezone` - Timezone designated for the video source schedule.
+ * `site_id` - Int site id of the site that will own the broadcast.
  * `section_id` -  Int section id broadcast will be assigned to
  * `game_detection_enabled` - Bool for turning individual game detection on or off.
  * `production_automation_enabled` - Bool for turning automated production on or off.
  * `end_mode` - Enum (game_detection or schedule) to decide when the video source should stop streaming.
+ * `large_image` - _String_ url to poster image set as the site default (large version)
+ * `medium_image` - _String_ url to poster image set as the site default (medium version)
+ * `small_image` - _String_ url to poster image set as the site default (small version)
+ * `current_broadcast` - Broadcast object for the current broadcast associated with the schedule or a string with details of broadcast status:
+    * `id` - id of the broadcast.
+    * `site` - slug of the site the broadcast is associated with.
+    * `site_id` - id of the site the broadcast is associated with.
+    * `site_title` - title of the site the broadcast is associated with.
+    * `section_id` - id of the section the broadcast is associated with.
+    * `section_title` - title of the section the broadcast is associated with.
+    * `title` - title of the broadcast.
+    * `description` - description of the broadcast.
+    * `template_id` - _Int_ Template ID that the broadcast uses
+    * `template_data` - _Dict_ Template data that the broadcast uses. Will be false if template_id is null
+    * `date` - _DateTime_ date that broadcast is scheduled.  note that it is set to the UTC timezone.
+    * `timezone` - _String_ timezone that is assigned to the broadcast
+    * `expected_duration` - _Int_ expected duration of broadcast in seconds
+    * `status` - _String_ status of broadcast.
+    * `hidden` - _Boolean_ if the broadcast should be hidden from the user
+    * `embed_code` - _String_ HTML code to use to embed the broadcast into a webpage (uses an iframe HTML element)
+    * `region_blocking` - _Boolean_ if broadcast has geoblocking rules
+    * `domain_blocking` - _Boolean_ if broadcast has domain blocking rules (whitelist and/or blacklist)
+    * `shared_sites` - _Array_ list of site slugs (_String_) of sites that this broadcast is shared with
+    * `download_url` - _String_ url to start the download process (blank if video is not available for download)
+    * `require_login` - _String_ whether the broadcast requires login (or is PPV). Expected values: "no", "login", "ppv"
+    * `default_video_source` - id of the video source to produce the video.
  * `date_span` - DateTime only used if sorted by a date range and will return the sorted range.
- * `broadcasts` - Array of broadcast objects associated with the schedule:
-    * `broadcast_id` - id of the broadcast.
-    * `video_source_schedule_id` - id of the video source schedule.
+
+ * If no currently streaming broadcast returned and before the schedule date - "The scheduled event will start on <videoSource_schedule['date']>"
+ * If no currently streaming broadcast returned and after the schedule date - "The scheduled events have concluded"
+ * If no currently streaming broadcast returned but during scheduled time - "The scheduled broadcast is currently unavailable at this time"
 
 ### Listing Video Source Schedule's Current Broadcast
 To get a list of video source schedules, use the following endpoint:
