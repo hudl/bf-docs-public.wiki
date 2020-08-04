@@ -730,6 +730,9 @@ The endpoint for the call is:
    * `date` - dateTime of schedule start.
    * `section` - id or title of section to assign created broadcasts to.
    * `expected_duration` - expected duration of schedule in seconds.
+   * `game_detection_enabled` - Bool for turning individual game detection on or off.
+   * `production_automation_enabled` - Bool for turning automated production on or off.
+   * `end_mode` - Enum (game_detection or schedule) to decide when the video source should stop 
 
 ##### Response object
  * if creation is successful:
