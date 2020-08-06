@@ -435,7 +435,7 @@ To get a list of video sources, use the following endpoint:
 
 ### Listing Video Source Schedules
 To get a list of video source schedules, use the following endpoint:
-`http://<cms domain>/api/client/videoSource_schedule`
+`http://<cms domain>/api/client/videoSource_Schedule`
 
 ##### Accepted parameters
    * `id` - Id of the video source schedule you would like to search for.
@@ -443,7 +443,7 @@ To get a list of video source schedules, use the following endpoint:
    * `customer` - Id for the customer you would like the video source schedules for.
    * `video_source_id` - Id of the video source you would like the video source schedules for.
    * `broadcast_title_template` - Title or partial title of the video source schedule.
-   * `date_span` - Date span you would like to return the schedule list for.
+   * `date_span` - Date span you would like to return the schedule list for. Ex: 05/09/2020 to 05/19/2020
 
 ##### Returned object
  * `id` - Int id of the video source schedule.
@@ -485,13 +485,13 @@ To get a list of video source schedules, use the following endpoint:
     * `default_video_source` - id of the video source to produce the video.
  * `date_span` - DateTime only used if sorted by a date range and will return the sorted range.
 
- * If no currently streaming broadcast returned and before the schedule date - "The scheduled event will start on <videoSource_schedule['date']>"
+ * If no currently streaming broadcast returned and before the schedule date - "The scheduled event will start on <videoSource_Schedule['date']>"
  * If no currently streaming broadcast returned and after the schedule date - "The scheduled events have concluded"
  * If no currently streaming broadcast returned but during scheduled time - "The scheduled broadcast is currently unavailable at this time"
 
 ### Listing Video Source Schedule's Current Broadcast
 To get a list of video source schedules, use the following endpoint:
-`http://<cms domain>/api/client/videoSource_schedule/currentBroadcast?id=<videoSource_schedule_id>`
+`http://<cms domain>/api/client/videoSource_Schedule/currentBroadcast?id=<videoSource_schedule_id>`
 
 ##### Returned object If Streaming
  * `id` - Int id of current broadcast.
