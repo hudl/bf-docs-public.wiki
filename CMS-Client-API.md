@@ -441,6 +441,7 @@ To get a list of video source schedules, use the following endpoint:
    * `id` - Id of the video source schedule you would like to search for.
    * `site` - Id or Slug of the site you would like the video source schedules for.
    * `customer` - Id for the customer you would like the video source schedules for.
+   * `section` - Id for the section you would like the video source schedules for.
    * `video_source_id` - Id of the video source you would like the video source schedules for.
    * `broadcast_title_template` - Title or partial title of the video source schedule.
    * `date_span` - Date span you would like to return the schedule list for. Ex: 05/09/2020 to 05/19/2020
@@ -460,7 +461,7 @@ To get a list of video source schedules, use the following endpoint:
  * `large_image` - _String_ url to poster image set as the site default (large version)
  * `medium_image` - _String_ url to poster image set as the site default (medium version)
  * `small_image` - _String_ url to poster image set as the site default (small version)
- * `current_broadcast` - Broadcast object for the current broadcast associated with the schedule or a string with details of broadcast status:
+ * `current_broadcast` - Broadcast object for the current broadcast associated with the schedule or a string with details of broadcast status if a broadcast is currently streaming:
     * `id` - id of the broadcast.
     * `site` - slug of the site the broadcast is associated with.
     * `site_id` - id of the site the broadcast is associated with.
@@ -485,9 +486,9 @@ To get a list of video source schedules, use the following endpoint:
     * `default_video_source` - id of the video source to produce the video.
  * `date_span` - DateTime only used if sorted by a date range and will return the sorted range.
 
- * If no currently streaming broadcast returned and before the schedule date - "The scheduled event will start on <videoSource_Schedule['date']>"
- * If no currently streaming broadcast returned and after the schedule date - "The scheduled events have concluded"
- * If no currently streaming broadcast returned but during scheduled time - "The scheduled broadcast is currently unavailable at this time"
+ * If no currently streaming broadcast returned and before the schedule date - `modalMessage` - "The scheduled event will start on <videoSource_schedule['date']>"
+ * If no currently streaming broadcast returned and after the schedule date - `modalMessage` - "The scheduled events have concluded"
+ * If no currently streaming broadcast returned but during scheduled time - `modalMessage` - "The scheduled broadcast is currently unavailable at this time"
 
 ### Listing Video Source Schedule's Current Broadcast
 To get a list of video source schedules, use the following endpoint:
@@ -688,6 +689,7 @@ The endpoint for the call is:
    * `site` - id or slug of site to assign broadcast to.  note that if the api user does not have permission, an error will be produced.
    * `broadcast_title_template` - title of the broadcasts created by the video source schedule.
    * `date` - dateTime you would like the schedule to start streaming.
+   * `timezone` - string. time zone in which the broadcast will take place.
    * `expected_duration` - expected amount of time (in seconds) the camera should be streaming on the scheduled day.
    * `video_source_id` - id of the video source the schedule needs to be set for.
    * `section` - id or title of the section the broadcasts created should be listed under.
@@ -705,6 +707,7 @@ _note that any fields provided that are not in the list or approved by the datab
        * `id` - Int id of the video source schedule.
        * `broadcast_title_template` - String Title to be used for any broadcast created during the scheduled time.
        * `date` - DateTime object for the scheduled start.
+       * `timezone` - string. time zone in which the broadcast will take place.
        * `expected_duration` - Estimated run time of the scheduled event in seconds.
        * `site_id` - Int site id of the site that will own the broadcast.
        * `video_source_id` - Int ID for the video source that needs to stream the event.
@@ -728,6 +731,7 @@ The endpoint for the call is:
  * __optional__ - _these fields will not be modified in any way if not passed_
    * `broadcast_title_template` - title of the broadcasts created
    * `date` - dateTime of schedule start.
+   * `timezone` - string. time zone in which the broadcast will take place.
    * `section` - id or title of section to assign created broadcasts to.
    * `expected_duration` - expected duration of schedule in seconds.
    * `game_detection_enabled` - Bool for turning individual game detection on or off.
@@ -741,6 +745,7 @@ The endpoint for the call is:
        * `id` - Int id of the video source schedule.
        * `broadcast_title_template` - String Title to be used for any broadcast created during the scheduled time.
        * `date` - DateTime object for the scheduled start.
+       * `timezone` - string. time zone in which the broadcast will take place.
        * `expected_duration` - Estimated run time of the scheduled event in seconds.
        * `site_id` - Int site id of the site that will own the broadcast.
        * `video_source_id` - Int ID for the video source that needs to stream the event.
