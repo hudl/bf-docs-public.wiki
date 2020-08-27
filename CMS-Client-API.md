@@ -722,17 +722,17 @@ _note that any fields provided that are not in the list or approved by the datab
 Updating an existing video source schedule requires that the information passed to the api be in POST rather than GET. note that the api_key and signature are still passed via GET (see section above about [signature generation](#markdown-header-signature-generation)), and that the post body should contain a json formatted string with the parameters to set to the video source schedule.
 
 The endpoint for the call is:
-`http://<cms domain>/api/client/videoSource_Schedule/update`
+`http://<cms domain>/api/client/videoSource_Schedule/update/<id>`
 
 ##### Accepted parameters
  * __required__
-   * `site` - id or slug of site to assign broadcast to.  note that if the api user does not have permission to create broadcasts on the given site, an error will be produced.
    * `id` - id of the schedule that you wish to update
  * __optional__ - _these fields will not be modified in any way if not passed_
    * `broadcast_title_template` - title of the broadcasts created
    * `date` - dateTime of schedule start.
    * `timezone` - string. time zone in which the broadcast will take place.
    * `section` - id or title of section to assign created broadcasts to.
+   * `video_source_id` - id of the video source to stream content from.
    * `expected_duration` - expected duration of schedule in seconds.
    * `game_detection_enabled` - Bool for turning individual game detection on or off.
    * `production_automation_enabled` - Bool for turning automated production on or off.
@@ -760,11 +760,10 @@ The endpoint for the call is:
 Deleting an existing video source schedule requires that the information passed to the api be in POST rather than GET.  note that the api_key and signature are still passed via GET (see section above about [signature generation](#markdown-header-signature-generation)), and that the post body should contain a json formatted string with the parameters to set to the video source schedule.
 
 The endpoint for the call is:
-`http://<cms domain>/api/client/videoSource_Schedule/delete`
+`http://<cms domain>/api/client/videoSource_Schedule/delete/<id>`
 
 ##### Accepted parameters
  * __required__
-   * `site` - slug of site to assign schedule to.  note that if the api user does not have permission to create schedules on the given site, an error will be produced.
    * `id` - id of the schedule that you wish to delete
 
 __Note that this operation cannot be undone.__
