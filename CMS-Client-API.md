@@ -503,11 +503,11 @@ To get a list of video source schedules, use the following endpoint:
 
 ### Listing User Data 
 To get a user's data, use the following endpoint:
-`http://<cms domain>/api/client/identity?VVSESS=<VVSESS_session_cookie>`
+`http://<cms domain>/api/client/identity/loginId?VVSESS=<VVSESS_session_cookie>`
 
 ##### Returned object If Not Streaming
  * `ID` - ID of the user.
- * `Provider` - _string_ value of the login provider.
+ * `Provider` - _string_ name of the login provider.
  * `UserName` - _string_ name of the user.
 
 ***
