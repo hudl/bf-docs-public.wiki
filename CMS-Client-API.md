@@ -13,6 +13,7 @@ All API Endpoints that start with `http://<cms domain>/api/client/`
     + [Listing Playlists](#markdown-header-listing-playlists)
     + [Listing Video Sources](#markdown-header-listing-video-sources)
     + [Listing Video Source Schedules](#markdown-header-listing-video-source-schedules)
+    + [Listing User Data](#markdown-header-listing-user-data)
 + [Supported Write Requests](#markdown-header-supported-write-requests)
     + [Broadcasts](#markdown-header-broadcasts)
     + [Sections](#markdown-header-sections)
@@ -499,6 +500,15 @@ To get a list of video source schedules, use the following endpoint:
 
 ##### Returned object If Not Streaming
  * `message` - String Message stating that the currently scheduled broadcast is unavailable.
+
+### Listing User Data 
+To get a user's data, use the following endpoint:
+`http://<cms domain>/api/client/identity?VVSESS=<VVSESS_session_cookie>`
+
+##### Returned object If Not Streaming
+ * `ID` - ID of the user.
+ * `Provider` - _string_ value of the login provider.
+ * `UserName` - _string_ name of the user.
 
 ***
 ## Supported write requests
