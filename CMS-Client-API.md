@@ -281,6 +281,10 @@ To get a list of sites, use the following endpoint:
     * `date_modified_before` - _String_ return sites that have been modified before the specified date. null if not passed.
     * `sort_by` - _String_ data field to use to sort.  allowed fields are 'id', 'title', 'description', `date_modified`. Defaults to 'title'.
     * `sort_dir` - _String_ direction of sort.  allowed values are 'asc' (ascending) and 'desc' (descending). Defaults to 'asc'.
+* __required for location search__ 
+    * `center` - _String_ lat long pair of the point you are searching from. Ex: (lat,lon) no spaces required.
+    * `top_corner` - _String_ lat long pair of the northernmost point of your search area.
+    * `bottom_corner` - _String_ lat long pair of the southernmost point of your search area.
 
 ##### Returned object
 * `page` - _Int_ current page of results. 1 if no results.
@@ -303,6 +307,10 @@ To get a list of sites, use the following endpoint:
     * `large_image` - _String_ url to image for site (large version)
     * `medium_image` - _String_ url to image for site (medium version)
     * `small_image` - _String_ url to image for site (small version)
+* `If location search params have been passed to the endpoint the following data will be returned:`
+    * `lat` - _String_ latitude value of the sites location
+    * `lon` - _String_ longitude value of the sites location
+    * `distance` - _Int_ straight line distance from the center point to the site location.
 * `success` - _Boolean_ to indicate success or failure of the request.
 
 ### Listing Sections
