@@ -282,7 +282,7 @@ To get a list of sites, use the following endpoint:
     * `sort_by` - _String_ data field to use to sort.  allowed fields are 'id', 'title', 'description', `date_modified`. Defaults to 'title'.
     * `sort_dir` - _String_ direction of sort.  allowed values are 'asc' (ascending) and 'desc' (descending). Defaults to 'asc'.
 * __required for location search__ 
-    * `center` - _String_ lat long pair of the point you are searching from. Ex: (lat,lon) no spaces required.
+    * `center` - _String_ lat long pair of the point you are searching from. Ex: lat,lon no spaces required.
     * `top_corner` - _String_ lat long pair of the northernmost point of your search area.
     * `bottom_corner` - _String_ lat long pair of the southernmost point of your search area.
 
