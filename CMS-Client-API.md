@@ -283,8 +283,8 @@ To get a list of sites, use the following endpoint:
     * `sort_dir` - _String_ direction of sort.  allowed values are 'asc' (ascending) and 'desc' (descending). Defaults to 'asc'.
 * __required for location search__ 
     * `center` - _String_ lat long pair of the point you are searching from. `Ex: lat,lon` no spaces required.
-    * `top_corner` - _String_ lat long pair of the northernmost point of your search area.
-    * `bottom_corner` - _String_ lat long pair of the southernmost point of your search area.
+    * `north_west` - _String_ lat long pair of the north westernmost point of your search area.
+    * `south_east` - _String_ lat long pair of the south easternmost point of your search area.
 
 ##### Returned object
 * `page` - _Int_ current page of results. 1 if no results.
