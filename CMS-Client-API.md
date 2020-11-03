@@ -453,7 +453,9 @@ To get a list of video source schedules, use the following endpoint:
    * `section` - Id for the section you would like the video source schedules for.
    * `video_source_id` - Id of the video source you would like the video source schedules for.
    * `broadcast_title_template` - Title or partial title of the video source schedule.
-   * `date_span` - Date span you would like to return the schedule list for. Ex: 05/09/2020 to 05/19/2020
+   * `date_span` - Date span you would like to return the schedule list for. If no date_span set then will return schedules for the current day.
+   * `production_automation_enabled` - Bool value for the video source schedule to have the broadcasts produced by the AI camera solution.
+   * `game_detection_enabled` - Bool value for the video source schedule to use the AI solution to detect when an individual broadcast should start and stop.
 
 ##### Returned object
  * `id` - Int id of the video source schedule.
