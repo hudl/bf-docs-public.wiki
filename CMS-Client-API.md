@@ -238,10 +238,6 @@ To get a list of broadcasts, use the following endpoint:
     *   `expected_duration` - _Int_ expected duration of broadcast in seconds
     *   `status` - _String_ status of broadcast.
     *   `hidden` - _Boolean_ if the broadcast should be hidden from the user **(is this really used?)**
-    *   `contact_name` - _String_ Contact person as associated in broadcast creation
-    *   `contact_email` - _String_ can you guess?
-    *   `contact_phone` - _String_ yup, right about this too
-    *   `contact_sms` - _String_ i'm amazed at your mental capabilities!
     *   `embed_code` - _String_ HTML code to use to embed the broadcast into a webpage (uses an iframe HTML element)
     *   `region_blocking` - _Boolean_ if broadcast has geoblocking rules
     *   `domain_blocking` - _Boolean_ if broadcast has domain blocking rules (whitelist and/or blacklist)
