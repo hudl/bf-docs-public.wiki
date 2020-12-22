@@ -184,7 +184,8 @@ To get a list of broadcasts, use the following endpoint:
     *   `sort_by` - _String_ data field to use to sort.  allowed fields are 'date' (of broadcast), 'status', 'id', 'title', 'description'. Defaults to 'date'.
     *   `sort_dir` - _String_ direction of sort.  allowed values are 'asc' (ascending) and 'desc' (descending). Defaults to 'desc'.
     *   `shared` - _Boolean_ flag for finding broadcasts that are not part of the site(s) specified but are shared to them. Defaults to true.
-    *   `include_deletions` - _Boolean_ Flag to include deleted results in the results. Defaults to true.
+    *   `include_durations` - _Boolean_ Flat to include live and current broadcast durations. Defaults to false.
+    *   `include_deletions` - _Boolean_ Flag to include deleted results in the results. Defaults to false.
     *   `deleted_page` - _Int_ requesting the page number of deleted broadcast results. Defaults to null.
     *   `viewer_status` - _Int_ a bitflag that filters broadcasts returned. If `list` is omitted or set to 'all', then this filter will be active. Bitflag flag values:
         - 1 - Upcoming
@@ -250,6 +251,8 @@ To get a list of broadcasts, use the following endpoint:
     *   `require_login` - _String_ whether the broadcast requires login (or is PPV). Expected values: "no", "login", "ppv"
     *   `default_video_source` - _Int_ video source the broadcast is associated with. 
     *   `shared` - _Boolean_ whether the broadcast is shared to one or more other sites
+    *   `duration` - _Float_ the current duration of the broadcast
+    *   `live_duration` - _Float_ the duration of the broadcast when it was live
 *   `num_deleted` - _Int_ total number of broadcasts deleted given in the results. Doesn't appear in return results if include_deletions is false.
 *   `deleted_page` - _Int_ current page number of deleted broadcast results. Doesn't appear in return results if include_deletions is false.
 *   `deleted_num_pages` - Int_ number of pages of deleted broadcast results. Doesn't appear in return results if include_deletions is false.
@@ -270,6 +273,7 @@ To get a list of sites, use the following endpoint:
     * `title` - _String_ title of site.  useful for searches, as this accepts incomplete titles and returns all matches.
     * `customer_id` - _Int_ id of site.
     * `site_ids` - _Array_ list of site ids (_Int_) to filter to.
+    * `slug` - slug of site.  does *not* accept incomplete titles.
 * __optional__
     * `page` - _Int_ current page of listings.  pages begin at '1'.
     * `per_page` - _Int_ number of sites to display per page.  max is 100, defaults to 25.
