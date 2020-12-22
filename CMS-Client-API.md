@@ -184,7 +184,7 @@ To get a list of broadcasts, use the following endpoint:
     *   `sort_by` - _String_ data field to use to sort.  allowed fields are 'date' (of broadcast), 'status', 'id', 'title', 'description'. Defaults to 'date'.
     *   `sort_dir` - _String_ direction of sort.  allowed values are 'asc' (ascending) and 'desc' (descending). Defaults to 'desc'.
     *   `shared` - _Boolean_ flag for finding broadcasts that are not part of the site(s) specified but are shared to them. Defaults to true.
-    *   `include_durations` - _Boolean_ Flat to include live and current broadcast durations. Defaults to false.
+    *   `include_durations` - _Boolean_ Flag to include live and current broadcast durations. Defaults to false.
     *   `include_deletions` - _Boolean_ Flag to include deleted results in the results. Defaults to false.
     *   `deleted_page` - _Int_ requesting the page number of deleted broadcast results. Defaults to null.
     *   `viewer_status` - _Int_ a bitflag that filters broadcasts returned. If `list` is omitted or set to 'all', then this filter will be active. Bitflag flag values:
