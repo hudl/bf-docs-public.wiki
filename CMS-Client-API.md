@@ -444,7 +444,7 @@ To get a list of video sources, use the following endpoint:
 
 ### Listing Video Source Schedules
 To get a list of video source schedules, use the following endpoint:
-`http://<cms domain>/api/client/videoSource_Schedule`
+`http://<cms domain>/api/client/videoSourceSchedule`
 
 ##### Accepted parameters
    * `id` - Id of the video source schedule you would like to search for.
@@ -454,62 +454,64 @@ To get a list of video source schedules, use the following endpoint:
    * `video_source_id` - Id of the video source you would like the video source schedules for.
    * `broadcast_title_template` - Title or partial title of the video source schedule.
    * `date_span` - Date span you would like to return the schedule list for. If no date_span set then will return schedules for the current day.
-   * `production_automation_enabled` - Bool value for the video source schedule to have the broadcasts produced by the AI camera solution.
-   * `game_detection_enabled` - Bool value for the video source schedule to use the AI solution to detect when an individual broadcast should start and stop.
+   * `production_automation_enabled` - _Boolean_ value for the video source schedule to have the broadcasts produced by the AI camera solution.
+   * `game_detection_enabled` - _Boolean_ value for the video source schedule to use the AI solution to detect when an individual broadcast should start and stop.
 
 ##### Returned object
- * `id` - Int id of the video source schedule.
- * `broadcast_title_template` - String Title to be used for any broadcast created during the scheduled time.
- * `expected_duration` - Estimated run time of the scheduled event.
- * `video_source_id` - Int ID for the video source that needs to stream the event.
- * `date` - DateTime object for the scheduled start.
- * `timezone` - Timezone designated for the video source schedule.
- * `site_id` - Int site id of the site that will own the broadcast.
- * `section_id` -  Int section id broadcast will be assigned to
- * `game_detection_enabled` - Bool for turning individual game detection on or off.
- * `production_automation_enabled` - Bool for turning automated production on or off.
- * `end_mode` - Enum (game_detection or schedule) to decide when the video source should stop streaming.
- * `large_image` - _String_ url to poster image set as the site default (large version)
- * `medium_image` - _String_ url to poster image set as the site default (medium version)
- * `small_image` - _String_ url to poster image set as the site default (small version)
- * `current_broadcast` - Broadcast object for the current broadcast associated with the schedule or a string with details of broadcast status if a broadcast is currently streaming:
-    * `id` - id of the broadcast.
-    * `site` - slug of the site the broadcast is associated with.
-    * `site_id` - id of the site the broadcast is associated with.
-    * `site_title` - title of the site the broadcast is associated with.
-    * `section_id` - id of the section the broadcast is associated with.
-    * `section_title` - title of the section the broadcast is associated with.
-    * `title` - title of the broadcast.
-    * `description` - description of the broadcast.
-    * `template_id` - _Int_ Template ID that the broadcast uses
-    * `template_data` - _Dict_ Template data that the broadcast uses. Will be false if template_id is null
-    * `date` - _DateTime_ date that broadcast is scheduled.  note that it is set to the UTC timezone.
-    * `timezone` - _String_ timezone that is assigned to the broadcast
-    * `expected_duration` - _Int_ expected duration of broadcast in seconds
-    * `status` - _String_ status of broadcast.
-    * `hidden` - _Boolean_ if the broadcast should be hidden from the user
-    * `embed_code` - _String_ HTML code to use to embed the broadcast into a webpage (uses an iframe HTML element)
-    * `region_blocking` - _Boolean_ if broadcast has geoblocking rules
-    * `domain_blocking` - _Boolean_ if broadcast has domain blocking rules (whitelist and/or blacklist)
-    * `shared_sites` - _Array_ list of site slugs (_String_) of sites that this broadcast is shared with
-    * `download_url` - _String_ url to start the download process (blank if video is not available for download)
-    * `require_login` - _String_ whether the broadcast requires login (or is PPV). Expected values: "no", "login", "ppv"
-    * `default_video_source` - id of the video source to produce the video.
- * `date_span` - DateTime only used if sorted by a date range and will return the sorted range.
+ * `date_span` - _String_ date range for the returned schedules.
+ * `video_source_schedules` - _Array_ list of schedule objects with the following format:
+    * `id` - _Int_ id of the video source schedule.
+    * `broadcast_title_template` - _String_ Title to be used for any broadcast created during the scheduled time.
+    * `expected_duration` - Estimated run time of the scheduled event.
+    * `video_source_id` - _Int_ ID for the video source that needs to stream the event.
+    * `date` - DateTime object for the scheduled start.
+    * `timezone` - Timezone designated for the video source schedule.
+    * `site_id` - _Int_ site id of the site that will own the broadcast.
+    * `section_id` -  _Int_ section id broadcast will be assigned to.
+    * `section_title` -  _String_ section title broadcast will be assigned to.
+    * `game_detection_enabled` - _Boolean_ for turning individual game detection on or off.
+    * `production_automation_enabled` - _Boolean_ for turning automated production on or off.
+    * `end_mode` - _Enum_ (game_detection or schedule) to decide when the video source should stop streaming.
+    * `large_image` - _String_ url to poster image set as the site default (large version)
+    * `medium_image` - _String_ url to poster image set as the site default (medium version)
+    * `small_image` - _String_ url to poster image set as the site default (small version)
+    * `current_broadcast` - Broadcast object for the current streaming broadcast for the schedule:
+        * `id` - id of the broadcast.
+        * `site` - slug of the site the broadcast is associated with.
+        * `site_id` - id of the site the broadcast is associated with.
+        * `site_title` - title of the site the broadcast is associated with.
+        * `section_id` - id of the section the broadcast is associated with.
+        * `section_title` - title of the section the broadcast is associated with.
+        * `title` - title of the broadcast.
+        * `description` - description of the broadcast.
+        * `template_id` - _Int_ Template ID that the broadcast uses
+        * `template_data` - _Dict_ Template data that the broadcast uses. Will be false if template_id is null
+        * `date` - _DateTime_ date that broadcast is scheduled.  note that it is set to the UTC timezone.
+        * `timezone` - _String_ timezone that is assigned to the broadcast
+        * `expected_duration` - _Int_ expected duration of broadcast in seconds
+        * `status` - _String_ status of broadcast.
+        * `hidden` - _Boolean_ if the broadcast should be hidden from the user
+        * `embed_code` - _String_ HTML code to use to embed the broadcast into a webpage (uses an iframe HTML element)
+        * `region_blocking` - _Boolean_ if broadcast has geoblocking rules
+        * `domain_blocking` - _Boolean_ if broadcast has domain blocking rules (whitelist and/or blacklist)
+        * `shared_sites` - _Array_ list of site slugs (_String_) of sites that this broadcast is shared with
+        * `download_url` - _String_ url to start the download process (blank if video is not available for download)
+        * `require_login` - _String_ whether the broadcast requires login (or is PPV). Expected values: "no", "login", "ppv"
+        * `default_video_source` - id of the video source to produce the video.
 
- * If no currently streaming broadcast returned and before the schedule date - `modalMessage` - "The scheduled event will start on <videoSource_schedule['date']>"
+ * If no currently streaming broadcast returned and before the schedule date - `modalMessage` - "The scheduled event will start on <videoSourceSchedule['date']>"
  * If no currently streaming broadcast returned and after the schedule date - `modalMessage` - "The scheduled events have concluded"
  * If no currently streaming broadcast returned but during scheduled time - `modalMessage` - "The scheduled broadcast is currently unavailable at this time"
 
 ### Listing Video Source Schedule's Current Broadcast
 To get a list of video source schedules, use the following endpoint:
-`http://<cms domain>/api/client/videoSource_Schedule/currentBroadcast?id=<videoSource_schedule_id>`
+`http://<cms domain>/api/client/videoSourceSchedule/currentBroadcast?id=<videoSourceSchedule_id>`
 
 ##### Returned object If Streaming
- * `id` - Int id of current broadcast.
+ * `id` - _Int_ id of current broadcast.
 
 ##### Returned object If Not Streaming
- * `message` - String Message stating that the currently scheduled broadcast is unavailable.
+ * `message` - _String_ Message stating that the currently scheduled broadcast is unavailable.
 
 ### Listing User Data 
 To get a user's data, use the following endpoint:
@@ -702,7 +704,7 @@ _you will be able to get the resultant images by executing a request to the [Lis
 Creating a new video source schedule requires that the information passed to the api be in POST rather than GET.  note that the api_key and signature are still passed via GET (see section above about [signature generation](#markdown-header-signature-generation)), and that the post body should contain a json formatted string with the parameters to set to the new video source schedule.
 
 The endpoint for the call is:
-`http://<cms domain>/api/client/videoSource_Schedule/create`
+`http://<cms domain>/api/client/videoSourceSchedule/create`
 
 ##### Accepted parameters
  * __required__
@@ -722,8 +724,8 @@ _note that any fields provided that are not in the list or approved by the datab
 
 ##### Response object
  * if creation is successful:
-   * `Video Source Schedule Created Successfully.` - message shown if the schedule was successfully created.
-   * `Video Source Schedule:` - video source schedule object.
+   * `success` - true.
+   * `schedule` - video source schedule object.
        * `id` - Int id of the video source schedule.
        * `broadcast_title_template` - String Title to be used for any broadcast created during the scheduled time.
        * `date` - DateTime object for the scheduled start.
@@ -742,26 +744,26 @@ _note that any fields provided that are not in the list or approved by the datab
 Updating an existing video source schedule requires that the information passed to the api be in POST rather than GET. note that the api_key and signature are still passed via GET (see section above about [signature generation](#markdown-header-signature-generation)), and that the post body should contain a json formatted string with the parameters to set to the video source schedule.
 
 The endpoint for the call is:
-`http://<cms domain>/api/client/videoSource_Schedule/update/<id>`
+`http://<cms domain>/api/client/videoSourceSchedule/update`
 
 ##### Accepted parameters
  * __required__
+   * `site` - id or slug of site to assign broadcast to.  note that if the api user does not have permission to create broadcasts on the given site, an error will be produced.
    * `id` - id of the schedule that you wish to update
  * __optional__ - _these fields will not be modified in any way if not passed_
    * `broadcast_title_template` - title of the broadcasts created
    * `date` - dateTime of schedule start.
    * `timezone` - string. time zone in which the broadcast will take place.
    * `section` - id or title of section to assign created broadcasts to.
-   * `video_source_id` - id of the video source to stream content from.
    * `expected_duration` - expected duration of schedule in seconds.
-   * `game_detection_enabled` - Bool for turning individual game detection on or off.
-   * `production_automation_enabled` - Bool for turning automated production on or off.
-   * `end_mode` - Enum (game_detection or schedule) to decide when the video source should stop 
+   * `game_detection` - bool for game detection on or off.
+   * `end_mode` - enum (game_detection or schedule) for how to handle turning the camera off after the schedule. game_detection - automated check for last game ending or schedule - end after expected_duration is met.
+   * `production_automation_enabled` - bool for automated production on or off.
 
 ##### Response object
  * if creation is successful:
-   * `Video Source Schedule <video_source_schedule_id> Updated.` - message shown if the schedule was successfully updated.
-   * `Video Source Schedule:` - video source schedule object.
+   * `success` - true.
+   * `schedule:` - video source schedule object.
        * `id` - Int id of the video source schedule.
        * `broadcast_title_template` - String Title to be used for any broadcast created during the scheduled time.
        * `date` - DateTime object for the scheduled start.
@@ -780,16 +782,18 @@ The endpoint for the call is:
 Deleting an existing video source schedule requires that the information passed to the api be in POST rather than GET.  note that the api_key and signature are still passed via GET (see section above about [signature generation](#markdown-header-signature-generation)), and that the post body should contain a json formatted string with the parameters to set to the video source schedule.
 
 The endpoint for the call is:
-`http://<cms domain>/api/client/videoSource_Schedule/delete/<id>`
+`http://<cms domain>/api/client/videoSourceSchedule/delete`
 
 ##### Accepted parameters
  * __required__
+   * `site` - slug of site to assign schedule to.  note that if the api user does not have permission to create schedules on the given site, an error will be produced.
    * `id` - id of the schedule that you wish to delete
 
 __Note that this operation cannot be undone.__
 
 ##### Response object
  * if schedule is successfully deleted:
-   * `Deleted Video Source Schedule <video_source_schedule_id>.` - message shown if the schedule was successfully deleted.
+   * `success` - true.
+   * `deleted_schedule_id` - ID sent in POST for the schedule that was deleted.
  * if deletion fails:
    * `errors` - error message.
