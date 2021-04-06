@@ -533,6 +533,7 @@ To get a user's data, use the following endpoint:
 + [Create](#markdown-header-create-new-broadcast)
 + [Update](#markdown-header-update-existing-broadcast)
 + [Delete](#markdown-header-delete-existing-broadcast)
++ [Export](#markdown-header-export-broadcast)
 + [Assign Playlist](#markdown-header-assign-playlist)
 + [Remove Playlist](#markdown-header-remove-playlist)
 + [Upload Poster Image](#markdown-header-upload-poster-image)
@@ -636,6 +637,25 @@ __Note that this operation cannot be undone.  Deleting a broadcast will also del
  * `success` - true or false depending on data provided
  * if `success` is false:
    * `errors` - list of errors that should be corrected before the broadcast can be deleted.
+
+#### Export broadcast
+Exporting a broadcast requires that the information passed to the api be in POST rather than GET (as with the create operation). note that the api_key and signature are still passed via GET (see section above about signature generation), and that the post body should contain a json formatted string with the parameters to set to the broadcast.
+
+The endpoint for the call is:
+`http://<cms domain>/api/client/broadcast/export`
+
+##### Accepted parameters
+ * __required__
+   * `id` - id of the broadcast that you wish to export
+ * __optional__ 
+   * `emails` - list of emails which should recieve the export result when it completes
+
+##### Response object
+ * `success` - always true (if no errors occure)
+ * `data` - data object
+  * `emails` - string of email address(es) which will recieve the export when it completes
+  * `grid` - string options used to make the export request
+  * `user` - id of the user making the export request
 
 #### Assign playlist
 Since a broadcast can be assigned to multiple playlists, use the following endpoint to assign a broadcast to a playlist:
