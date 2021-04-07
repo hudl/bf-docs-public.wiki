@@ -653,9 +653,9 @@ The endpoint for the call is:
 ##### Response object
  * `success` - always true (if no errors occure)
  * `data` - data object
-  * `emails` - string of email address(es) which will recieve the export when it completes
-  * `grid` - string options used to make the export request
-  * `user` - id of the user making the export request
+   * `emails` - string of email address(es) which will recieve the export when it completes
+   * `grid` - string options used to make the export request
+   * `user` - id of the user making the export request
 
 #### Assign playlist
 Since a broadcast can be assigned to multiple playlists, use the following endpoint to assign a broadcast to a playlist:
