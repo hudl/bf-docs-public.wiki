@@ -539,7 +539,7 @@ To get a user's data, use the following endpoint:
 + [Upload Poster Image](#markdown-header-upload-poster-image)
 
 #### Create new broadcast
-Creating a new broadcast requires that the information passed to the api be in POST rather than GET.  note that the api_key and signature are still passed via GET (see section above about [signature generation](#markdown-header-signature-generation)), and that the post body should contain a json formatted string with the parameters to set to the new broadcast.
+Creating a new broadcast requires that the information passed to the api be in POST rather than GET.  note that the api_key and signature are still passed as query parameters (see section above about [signature generation](#markdown-header-signature-generation)), and that the post body should contain a json formatted string with the parameters to set to the new broadcast.
 
 The endpoint for the call is:
 `http://<cms domain>/api/client/broadcast/create`
@@ -582,7 +582,7 @@ _note that any fields provided that are not in the list or approved by the datab
      * `small_image` - url to poster image uploaded to broadcast (small version)
 
 #### Update existing broadcast
-Updating an existing broadcast requires that the information passed to the api be in POST rather than GET (as with the create operation).  note that the api_key and signature are still passed via GET (see section above about [signature generation](#markdown-header-signature-generation)), and that the post body should contain a json formatted string with the parameters to set to the broadcast.
+Updating an existing broadcast requires that the information passed to the api be in POST rather than GET (as with the create operation).  note that the api_key and signature are still passed as query parameters (see section above about [signature generation](#markdown-header-signature-generation)), and that the post body should contain a json formatted string with the parameters to set to the broadcast.
 
 The endpoint for the call is:
 `http://<cms domain>/api/client/broadcast/update`
@@ -621,7 +621,7 @@ _note that any fields provided that are not in the list or approved by the datab
      * `small_image` - url to poster image uploaded to broadcast (small version)
 
 #### Delete existing broadcast
-Deleting an existing broadcast requires that the information passed to the api be in POST rather than GET (as with the create & update operations).  note that the api_key and signature are still passed via GET (see section above about [signature generation](#markdown-header-signature-generation)), and that the post body should contain a json formatted string with the parameters to set to the broadcast.
+Deleting an existing broadcast requires that the information passed to the api be in POST rather than GET (as with the create & update operations).  note that the api_key and signature are still passed as query parameters (see section above about [signature generation](#markdown-header-signature-generation)), and that the post body should contain a json formatted string with the parameters to set to the broadcast.
 
 The endpoint for the call is:
 `http://<cms domain>/api/client/broadcast/delete`
@@ -639,7 +639,7 @@ __Note that this operation cannot be undone.  Deleting a broadcast will also del
    * `errors` - list of errors that should be corrected before the broadcast can be deleted.
 
 #### Export broadcast
-Exporting a broadcast requires that the information passed to the api be in POST rather than GET (as with the create operation). note that the api_key and signature are still passed via GET (see section above about signature generation), and that the post body should contain a json formatted string with the parameters to set to the broadcast.
+Exporting a broadcast requires that the information passed to the api be in POST rather than GET (as with the create operation). note that the api_key and signature are still passed as query parameters (see section above about signature generation), and that the post body should contain a json formatted string with the parameters to set to the broadcast.
 
 The endpoint for the call is:
 `http://<cms domain>/api/client/broadcast/export`
@@ -697,7 +697,7 @@ _note that unlike the create, update, and delete operations, this api call accep
  * `success` - always true
 
 #### Upload poster image
-Uploading an image to the api requires that the POST body contain __only__ the __base64 encoded__ contents of the image file.  note that the api_key and signature are still passed via GET (see section above about [signature generation](#markdown-header-signature-generation)) __as are__ the parameters below.
+Uploading an image to the api requires that the POST body contain __only__ the __base64 encoded__ contents of the image file.  note that the api_key and signature are still passed as query parameters (see section above about [signature generation](#markdown-header-signature-generation)) __as are__ the parameters below.
 
 The endpoint for the call is:
 `http://<cms domain>/api/client/broadcast/poster`
@@ -721,7 +721,7 @@ _you will be able to get the resultant images by executing a request to the [Lis
 + [Delete](#markdown-header-delete-existing-video-source-schedule)
 
 #### Create new video source schedule
-Creating a new video source schedule requires that the information passed to the api be in POST rather than GET.  note that the api_key and signature are still passed via GET (see section above about [signature generation](#markdown-header-signature-generation)), and that the post body should contain a json formatted string with the parameters to set to the new video source schedule.
+Creating a new video source schedule requires that the information passed to the api be in POST rather than GET.  note that the api_key and signature are still passed as query parameters (see section above about [signature generation](#markdown-header-signature-generation)), and that the post body should contain a json formatted string with the parameters to set to the new video source schedule.
 
 The endpoint for the call is:
 `http://<cms domain>/api/client/videoSourceSchedule/create`
@@ -761,7 +761,7 @@ _note that any fields provided that are not in the list or approved by the datab
    'exception' - error message stating why the schedule was not created. 
 
 #### Update existing video source schedule
-Updating an existing video source schedule requires that the information passed to the api be in POST rather than GET. note that the api_key and signature are still passed via GET (see section above about [signature generation](#markdown-header-signature-generation)), and that the post body should contain a json formatted string with the parameters to set to the video source schedule.
+Updating an existing video source schedule requires that the information passed to the api be in POST rather than GET. note that the api_key and signature are still passed as query parameters (see section above about [signature generation](#markdown-header-signature-generation)), and that the post body should contain a json formatted string with the parameters to set to the video source schedule.
 
 The endpoint for the call is:
 `http://<cms domain>/api/client/videoSourceSchedule/update`
@@ -799,7 +799,7 @@ The endpoint for the call is:
    'exception' - error message stating why the schedule was not updated.
 
 #### Delete existing video source schedule
-Deleting an existing video source schedule requires that the information passed to the api be in POST rather than GET.  note that the api_key and signature are still passed via GET (see section above about [signature generation](#markdown-header-signature-generation)), and that the post body should contain a json formatted string with the parameters to set to the video source schedule.
+Deleting an existing video source schedule requires that the information passed to the api be in POST rather than GET.  note that the api_key and signature are still passed as query parameters (see section above about [signature generation](#markdown-header-signature-generation)), and that the post body should contain a json formatted string with the parameters to set to the video source schedule.
 
 The endpoint for the call is:
 `http://<cms domain>/api/client/videoSourceSchedule/delete`
