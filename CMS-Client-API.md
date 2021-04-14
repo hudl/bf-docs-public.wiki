@@ -646,6 +646,7 @@ The endpoint for the call is:
 
 ##### Accepted parameters
  * __required__
+   * `site` - slug of site used to make request.  note that the api user must have permission to manage the broadcasts under the site or an error will be returned.
    * `id` - id of the broadcast that you wish to export
  * __optional__ 
    * `emails` - list of emails which should recieve the export result when it completes
