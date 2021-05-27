@@ -19,6 +19,7 @@ All API Endpoints that start with `http://<cms domain>/api/client/`
     + [Sections](#markdown-header-sections)
     + [Playlists](#markdown-header-playlists)
     + [Video Source Schedules](#markdown-header-video-source-schedules)
++ [New Auth](#markdown-header-authorization)
 
 ***
 ## Authentication
@@ -818,3 +819,185 @@ __Note that this operation cannot be undone.__
    * `deleted_schedule_id` - ID sent in POST for the schedule that was deleted.
  * if deletion fails:
    * `errors` - error message.
+
+
+# Authentication API #
+
+The CMS supports JWT based authentication to allow users to pass an unexpired authorization token to access the CMS. To obtain a JWT access token you will use the following endpoints.
+
+## Usage ##
+
+The endpoint for all requests starts: https://auth-dev.platypusgranola.com/api/v1
+
+
+### Endpoints
++ [Register](#markdown-header-register-new-user)
++ [Login](#markdown-header-login-existing-user)
++ [Reset Password](#markdown-header-reset-password)
++ [Google Sign In](#markdown-header-google-sign-in)
++ [Facebook Sign In](#markdown-header-facebook-sign-in)
++ [Link Google Account](#markdown-header-link-google-account)
++ [Link Facebook Account](#markdown-header-link-facebook-account)
+
+#### Register new user
+Registering a new user requires that the information passed to the api be in POST.
+
+The endpoint for the call is:
+`https://auth-dev.platypusgranola.com/api/v1/register`
+
+##### Accepted parameters
+ * __required__
+   * `user` - email the user is registering with
+   * `password` - password the user is registering with
+
+_note that any fields provided that are not in the list or approved by the database will be ignored_
+
+##### Response object
+ * if user already exists:
+   * `errors` - array of errors that show the reason for failure
+     * `statusCode` - error status code
+     * `error` - error type
+     * `message` - error message
+ * if no user exists:
+   * `data` - list of broadcast objects, in the following format:
+     * `refreshToken` - JWT token used to retrieve new access tokens
+     * `accessToken` - JWT token used to access content and functionality
+
+#### Login existing user
+Login for an  existing user requires the same information to be passed in POST like register
+
+The endpoint for the call is:
+`https://auth-dev.platypusgranola.com/api/v1/login`
+
+##### Accepted parameters
+ * __required__
+   * `user` - email the user registered with
+   * `password` - password the user registered with
+
+_note that any fields provided that are not in the list or approved by the database will be ignored_
+
+##### Response object
+ * if user does not exist or incorrect info passed:
+   * `errors` - array of errors that show the reason for failure
+     * `statusCode` - error status code
+     * `error` - error type
+     * `message` - error message
+ * if user exists and login is successful:
+   * `data` - list of broadcast objects, in the following format:
+     * `refreshToken` - JWT token used to retrieve new access tokens
+     * `accessToken` - JWT token used to access content and functionality
+
+#### Reset Password
+Resetting a password for an existing user requires that the information passed to the api be in POST as well as a non expired access token sent as the authorization header.
+
+The endpoint for the call is:
+`https://auth-dev.platypusgranola.com/api/v1/resetPassword`
+
+##### Accepted parameters
+ * __required__
+   * `user` - email the user registered with
+   * `newPassword` - password the user would like to start using
+ * __optional__
+   * `password` - current password the user registered with. Is optional if user registered with social media account
+
+_note that if registered with social media account no password is created which makes password optional for those scenarios_
+
+##### Response object
+ * if user does not exist or incorrect info passed:
+   * `errors` - array of errors that show the reason for failure
+     * `statusCode` - error status code
+     * `error` - error type
+     * `message` - error message
+ * if user exists and password reset was successful:
+   * `data` - list of broadcast objects, in the following format:
+     * `refreshToken` - JWT token used to retrieve new access tokens
+     * `accessToken` - JWT token used to access content and functionality
+
+#### Google Sign In
+This route will open the google oauth screen to allow a user to either register or sign in with their google account.
+_note that if registering with google the user will need to reset their password while signed in to utilize 1st party login_
+
+The endpoint for the call is:
+`https://auth-dev.platypusgranola.com/api/v1/google`
+
+##### Response object
+ * if google sign in failed:
+   * `errors` - array of errors that show the reason for failure
+     * `statusCode` - error status code
+     * `error` - error type
+     * `message` - error message
+ * if sign in was successul:
+   * `data` - list of broadcast objects, in the following format:
+     * `refreshToken` - JWT token used to retrieve new access tokens
+     * `accessToken` - JWT token used to access content and functionality
+
+#### Facebook Sign In
+This route will open the facebook oauth screen to allow a user to either register or sign in with their facebook account.
+_note that if registering with facebook the user will need to reset their password while signed in to utilize 1st party login_
+
+The endpoint for the call is:
+`https://auth-dev.platypusgranola.com/api/v1/facebook`
+
+##### Response object
+ * if facebook sign in failed:
+   * `errors` - array of errors that show the reason for failure
+     * `statusCode` - error status code
+     * `error` - error type
+     * `message` - error message
+ * if sign in was successful:
+   * `data` - list of broadcast objects, in the following format:
+     * `refreshToken` - JWT token used to retrieve new access tokens
+     * `accessToken` - JWT token used to access content and functionality
+
+#### Link Google Account
+This route will open the google oauth screen to allow a user to sign in with google and link that account to their blueFrame account.
+_note that if the user registered with google their account is already linked to blueFrame account_
+
+The endpoint for the call is:
+`https://auth-dev.platypusgranola.com/api/v1/linkGoogle?user_id=<user.id>`
+
+##### Response object
+ * if user does not exist or incorrect info passed:
+   * `errors` - array of errors that show the reason for failure
+     * `statusCode` - error status code
+     * `error` - error type
+     * `message` - error message
+ * if user exists and account was successfully linked:
+   * `data` - list of broadcast objects, in the following format:
+     * `refreshToken` - JWT token used to retrieve new access tokens
+     * `accessToken` - JWT token used to access content and functionality
+
+#### Link Facebook Account
+This route will open the facebook oauth screen to allow a user to sign in with facebook and link that account to their blueFrame account.
+_note that if the user registered with facebook their account is already linked to blueFrame account_
+
+The endpoint for the call is:
+`https://auth-dev.platypusgranola.com/api/v1/linkFacebook?user_id=<user.id>`
+
+##### Response object
+ * if user does not exist or incorrect info passed:
+   * `errors` - array of errors that show the reason for failure
+     * `statusCode` - error status code
+     * `error` - error type
+     * `message` - error message
+ * if user exists and account was successfully linked:
+   * `data` - list of broadcast objects, in the following format:
+     * `refreshToken` - JWT token used to retrieve new access tokens
+     * `accessToken` - JWT token used to access content and functionality
+
+#### User Information
+This route will return user information if passed a valid access token.
+
+The endpoint for the call is:
+`https://auth-dev.platypusgranola.com/api/v1/me`
+
+##### Response object
+ * if user does not exist or invalid token passed:
+   * `errors` - array of errors that show the reason for failure
+     * `statusCode` - error status code
+     * `error` - error type
+     * `message` - error message
+ * if user exists and provided a valid access token:
+   * `data` - list of broadcast objects, in the following format:
+     * `user_id` - Id for the user the access token was issued to
+     * `user_email` - Email for the user the access token was issued to
