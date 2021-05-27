@@ -19,7 +19,7 @@ All API Endpoints that start with `http://<cms domain>/api/client/`
     + [Sections](#markdown-header-sections)
     + [Playlists](#markdown-header-playlists)
     + [Video Source Schedules](#markdown-header-video-source-schedules)
-+ [New Auth](#markdown-header-authorization)
++ [New Auth](#markdown-header-authentication-api)
 
 ***
 ## Authentication
