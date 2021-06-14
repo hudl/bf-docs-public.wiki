@@ -913,6 +913,24 @@ _note that if registered with social media account no password is created which 
      * `refreshToken` - JWT token used to retrieve new access tokens
      * `accessToken` - JWT token used to access content and functionality
 
+#### Refresh Token
+Refreshing an access token requires passing a non expired refresh token sent as the authorization header.
+This endpoint will return a new access token and refresh token as we revoke tokens when they are exchanged for new ones. 
+
+The endpoint for the call is:
+`https://auth-dev.platypusgranola.com/api/v1/refreshToken`
+
+##### Response object
+ * if invalid refresh token is provided:
+   * `errors` - array of errors that show the reason for failure
+     * `statusCode` - error status code
+     * `error` - error type
+     * `message` - error message
+ * if a valid refresh token is passed:
+   * `data` - list of broadcast objects, in the following format:
+     * `refreshToken` - JWT token used to retrieve new access tokens
+     * `accessToken` - JWT token used to access content and functionality
+
 #### Google Sign In
 This route will open the google oauth screen to allow a user to either register or sign in with their google account.
 _note that if registering with google the user will need to reset their password while signed in to utilize 1st party login_
