@@ -834,6 +834,7 @@ The endpoint for all requests starts: https://auth-dev.platypusgranola.com/api/v
 + [Register](#markdown-header-register-new-user)
 + [Login](#markdown-header-login-existing-user)
 + [Reset Password](#markdown-header-reset-password)
++ [Refresh Token](#markdown-header-refresh-token)
 + [Google Sign In](#markdown-header-google-sign-in)
 + [Facebook Sign In](#markdown-header-facebook-sign-in)
 + [Link Google Account](#markdown-header-link-google-account)
