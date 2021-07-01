@@ -459,7 +459,15 @@ To get a list of video source schedules, use the following endpoint:
    * `game_detection_enabled` - _Boolean_ value for the video source schedule to use the AI solution to detect when an individual broadcast should start and stop.
 
 ##### Returned object
- * `date_span` - _String_ date range for the returned schedules.
+ * `page` - Current page of results.
+ * `num_pages` - Total number of pages.
+ * `per_page` - Number of elements on this page.  Will typically match what was passed, unless an invalid value was passed.
+ * `item_count` - Number of elements total (based on query parameters).
+ * `sort_by` - Field that list is sorted by.
+ * `sort_dir` - Direction that list is sorted.  Will always be "ASC" or "DESC".
+ * `date_span` - _Obj_ date from and to.
+    * `from` - _String_ date from for the returned schedules.
+    * `to` - _String_ date to for the returned schedules.
  * `video_source_schedules` - _Array_ list of schedule objects with the following format:
     * `id` - _Int_ id of the video source schedule.
     * `broadcast_title_template` - _String_ Title to be used for any broadcast created during the scheduled time.
