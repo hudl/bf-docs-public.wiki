@@ -448,11 +448,11 @@ To get a list of video source schedules, use the following endpoint:
 `http://<cms domain>/api/client/videoSourceSchedule`
 
 ##### Accepted parameters
-   * `id` - Id of the video source schedule you would like to search for.
-   * `site` - Id or Slug of the site you would like the video source schedules for.
-   * `customer` - Id for the customer you would like the video source schedules for.
-   * `section` - Id for the section you would like the video source schedules for.
-   * `video_source_id` - Id of the video source you would like the video source schedules for.
+   * `ids` - Id of the video source schedule you would like to search for.
+   * `sites` - Id or Slug of the site you would like the video source schedules for.
+   * `customers` - Id for the customer you would like the video source schedules for.
+   * `sections` - Id for the section you would like the video source schedules for.
+   * `video_source_ids` - Id of the video source you would like the video source schedules for.
    * `broadcast_title_template` - Title or partial title of the video source schedule.
    * `date_span` - Date span you would like to return the schedule list for. If no date_span set then will return schedules for the current day.
    * `production_automation_enabled` - _Boolean_ value for the video source schedule to have the broadcasts produced by the AI camera solution.
