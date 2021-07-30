@@ -1,6 +1,6 @@
 # Client API
 
-All API Endpoints that start with `http://<cms domain>/api/client/`
+All API Endpoints that start with `https://<cms domain>/api/client/`
 
 + [Authentication](#markdown-header-authentication)
 + [RESTful Requirements](#restful-requirements)
@@ -78,7 +78,7 @@ in this example, our signature is `gpa4quYIXcOse2lU2RyhzRZ1IAVN2o6IG8pJPOmEOfU`
 
 include this signature with the request:
 ```text
-http://<cms domain>/api/client/broadcast?api_key=934bf28ae6c5575b3bb6e3e94da47cde&
+https://<cms domain>/api/client/broadcast?api_key=934bf28ae6c5575b3bb6e3e94da47cde&
 signature=gpa4quYIXcOse2lU2RyhzRZ1IAVN2o6IG8pJPOmEOfU&site=default&sort_by=date&sort_dir=DESC
 ```
 
@@ -111,7 +111,7 @@ _note - all requests require the api key and signature to be supplied.  other re
 
 ### Account Info
 Sometimes, you may need to query the api to check what sites you have access to.  to do this, hit the following endpoint:
-`http://<cms domain>/api/client/info`
+`https://<cms domain>/api/client/info`
 
 ##### Accepted parameters:
 * __optional__
@@ -144,7 +144,7 @@ Sometimes, you may need to query the api to check what sites you have access to.
 ### Timezone Info
 Some requests (such as the creation & modification of broadcasts) accept a timezone parameter.  However, the timezone must be in a specific format.  using this call, you can get a list of supported timezones. The endpoint is:
 
-`http://<cms domain>/api/client/info/timezones`
+`https://<cms domain>/api/client/info/timezones`
 ##### Accepted parameters
 * __required__
     * `site` - slug of site user is attached to.  doesn't really matter what the value is, but it is required.
@@ -157,7 +157,7 @@ Some requests (such as the creation & modification of broadcasts) accept a timez
 
 ### Listing Broadcasts
 To get a list of broadcasts, use the following endpoint:
-`http://<cms domain>/api/client/broadcast`
+`https://<cms domain>/api/client/broadcast`
 
 ##### Accepted parameters (via GET)
 *   __required__ (one of the following is required)
@@ -265,7 +265,7 @@ To get a list of broadcasts, use the following endpoint:
 
 ### Listing Sites
 To get a list of sites, use the following endpoint:
-`http://<cms domain>/api/client/site`
+`https://<cms domain>/api/client/site`
 
 ##### Accepted parameters
 * __required__ (one of the following)
@@ -316,7 +316,7 @@ To get a list of sites, use the following endpoint:
 
 ### Listing Sections
 To get a list of sections, use the following endpoint:
-`http://<cms domain>/api/client/section`
+`https://<cms domain>/api/client/section`
 
 ##### Accepted parameters
  * __required__ (one of the following)
@@ -352,7 +352,7 @@ To get a list of sections, use the following endpoint:
 
 ### Listing Playlists
 To get a list of playlists, use the following endpoint:
-`http://<cms domain>/api/client/playlist`
+`https://<cms domain>/api/client/playlist`
 
 ##### Accepted parameters
  * __required__
@@ -388,7 +388,7 @@ To get a list of playlists, use the following endpoint:
 
 ### Listing Video Sources
 To get a list of video sources, use the following endpoint:
-`http://<cms domain>/api/client/videoSource`
+`https://<cms domain>/api/client/videoSource`
 
 ##### Returned object
  * `id` - id of the video source.
@@ -400,7 +400,7 @@ To get a list of video sources, use the following endpoint:
 
 ### Listing Video Sources By Broadcast
 To get a list of video sources, use the following endpoint:
-`http://<cms domain>/api/client/videoSource/findByBroadcast?id=<broadcast_id>`
+`https://<cms domain>/api/client/videoSource/findByBroadcast?id=<broadcast_id>`
 
 ##### Accepted parameters
    * `id` - id of the broadcast you would like to search for.
@@ -415,7 +415,7 @@ To get a list of video sources, use the following endpoint:
 
 ### Listing Video Sources By Serial Number
 To get a list of video sources, use the following endpoint:
-`http://<cms domain>/api/client/videoSource/findBySerialNumber?serial_number=<serial_number>`
+`https://<cms domain>/api/client/videoSource/findBySerialNumber?serial_number=<serial_number>`
 
 ##### Accepted parameters
    * `serial_number` - Serial number of the video source you would like to search for.
@@ -430,7 +430,7 @@ To get a list of video sources, use the following endpoint:
 
 ### Listing Video Sources By Site
 To get a list of video sources, use the following endpoint:
-`http://<cms domain>/api/client/videoSource/findBySite?site_id=<site_id>`
+`https://<cms domain>/api/client/videoSource/findBySite?site_id=<site_id>`
 
 ##### Accepted parameters
    * `site_id` - id of the site you would like to see the associated video sources for.
@@ -445,7 +445,7 @@ To get a list of video sources, use the following endpoint:
 
 ### Listing Video Source Schedules
 To get a list of video source schedules, use the following endpoint:
-`http://<cms domain>/api/client/videoSourceSchedule`
+`https://<cms domain>/api/client/videoSourceSchedule`
 
 ##### Accepted parameters
    * `ids` - Id of the video source schedule you would like to search for.
@@ -514,7 +514,7 @@ To get a list of video source schedules, use the following endpoint:
 
 ### Listing Video Source Schedule's Current Broadcast
 To get a list of video source schedules, use the following endpoint:
-`http://<cms domain>/api/client/videoSourceSchedule/currentBroadcast?id=<videoSourceSchedule_id>`
+`https://<cms domain>/api/client/videoSourceSchedule/currentBroadcast?id=<videoSourceSchedule_id>`
 
 ##### Returned object If Streaming
  * `id` - _Int_ id of current broadcast.
@@ -524,7 +524,7 @@ To get a list of video source schedules, use the following endpoint:
 
 ### Listing User Data 
 To get a user's data, use the following endpoint:
-`http://<cms domain>/api/client/identity/loginId?VVSESS=<VVSESS_session_cookie>`
+`https://<cms domain>/api/client/identity/loginId?VVSESS=<VVSESS_session_cookie>`
 
 ##### Returned object If Not Streaming
  * `ID` - ID of the user.
@@ -551,7 +551,7 @@ To get a user's data, use the following endpoint:
 Creating a new broadcast requires that the information passed to the api be in POST rather than GET.  note that the api_key and signature are still passed as query parameters (see section above about [signature generation](#markdown-header-signature-generation)), and that the post body should contain a json formatted string with the parameters to set to the new broadcast.
 
 The endpoint for the call is:
-`http://<cms domain>/api/client/broadcast/create`
+`https://<cms domain>/api/client/broadcast/create`
 
 ##### Accepted parameters
  * __required__
@@ -594,7 +594,7 @@ _note that any fields provided that are not in the list or approved by the datab
 Updating an existing broadcast requires that the information passed to the api be in POST rather than GET (as with the create operation).  note that the api_key and signature are still passed as query parameters (see section above about [signature generation](#markdown-header-signature-generation)), and that the post body should contain a json formatted string with the parameters to set to the broadcast.
 
 The endpoint for the call is:
-`http://<cms domain>/api/client/broadcast/update`
+`https://<cms domain>/api/client/broadcast/update`
 
 ##### Accepted parameters
  * __required__
@@ -633,7 +633,7 @@ _note that any fields provided that are not in the list or approved by the datab
 Deleting an existing broadcast requires that the information passed to the api be in POST rather than GET (as with the create & update operations).  note that the api_key and signature are still passed as query parameters (see section above about [signature generation](#markdown-header-signature-generation)), and that the post body should contain a json formatted string with the parameters to set to the broadcast.
 
 The endpoint for the call is:
-`http://<cms domain>/api/client/broadcast/delete`
+`https://<cms domain>/api/client/broadcast/delete`
 
 ##### Accepted parameters
  * __required__
@@ -651,7 +651,7 @@ __Note that this operation cannot be undone.  Deleting a broadcast will also del
 Exporting a broadcast requires that the information passed to the api be in POST rather than GET (as with the create operation). note that the api_key and signature are still passed as query parameters (see section above about signature generation), and that the post body should contain a json formatted string with the parameters to set to the broadcast.
 
 The endpoint for the call is:
-`http://<cms domain>/api/client/broadcast/export`
+`https://<cms domain>/api/client/broadcast/export`
 
 ##### Accepted parameters
  * __required__
@@ -669,7 +669,7 @@ The endpoint for the call is:
 
 #### Assign playlist
 Since a broadcast can be assigned to multiple playlists, use the following endpoint to assign a broadcast to a playlist:
-`http://<cms domain>/api/client/broadcast/assignplaylist`
+`https://<cms domain>/api/client/broadcast/assignplaylist`
 
 _note that unlike the create, update, and delete operations, this api call accepts only GET parameters_
 
@@ -689,7 +689,7 @@ _note that unlike the create, update, and delete operations, this api call accep
 
 #### Remove playlist
 Use the following endpoint to remove a broadcast from a playlist:
-`http://<cms domain>/api/client/broadcast/removeplaylist`
+`https://<cms domain>/api/client/broadcast/removeplaylist`
 
 _note that unlike the create, update, and delete operations, this api call accepts only GET parameters_
 
@@ -710,7 +710,7 @@ _note that unlike the create, update, and delete operations, this api call accep
 Uploading an image to the api requires that the POST body contain __only__ the __base64 encoded__ contents of the image file.  note that the api_key and signature are still passed as query parameters (see section above about [signature generation](#markdown-header-signature-generation)) __as are__ the parameters below.
 
 The endpoint for the call is:
-`http://<cms domain>/api/client/broadcast/poster`
+`https://<cms domain>/api/client/broadcast/poster`
 
 ##### Accepted parameters
  * __required__
@@ -734,7 +734,7 @@ _you will be able to get the resultant images by executing a request to the [Lis
 Creating a new video source schedule requires that the information passed to the api be in POST rather than GET.  note that the api_key and signature are still passed as query parameters (see section above about [signature generation](#markdown-header-signature-generation)), and that the post body should contain a json formatted string with the parameters to set to the new video source schedule.
 
 The endpoint for the call is:
-`http://<cms domain>/api/client/videoSourceSchedule/create`
+`https://<cms domain>/api/client/videoSourceSchedule/create`
 
 ##### Accepted parameters
  * __required__
@@ -774,7 +774,7 @@ _note that any fields provided that are not in the list or approved by the datab
 Updating an existing video source schedule requires that the information passed to the api be in POST rather than GET. note that the api_key and signature are still passed as query parameters (see section above about [signature generation](#markdown-header-signature-generation)), and that the post body should contain a json formatted string with the parameters to set to the video source schedule.
 
 The endpoint for the call is:
-`http://<cms domain>/api/client/videoSourceSchedule/update`
+`https://<cms domain>/api/client/videoSourceSchedule/update`
 
 ##### Accepted parameters
  * __required__
@@ -812,7 +812,7 @@ The endpoint for the call is:
 Deleting an existing video source schedule requires that the information passed to the api be in POST rather than GET.  note that the api_key and signature are still passed as query parameters (see section above about [signature generation](#markdown-header-signature-generation)), and that the post body should contain a json formatted string with the parameters to set to the video source schedule.
 
 The endpoint for the call is:
-`http://<cms domain>/api/client/videoSourceSchedule/delete`
+`https://<cms domain>/api/client/videoSourceSchedule/delete`
 
 ##### Accepted parameters
  * __required__
@@ -835,7 +835,7 @@ The CMS supports JWT based authentication to allow users to pass an unexpired au
 
 ## Usage ##
 
-The endpoint for all requests starts: https://auth-dev.platypusgranola.com/api/v1
+The endpoint for all requests starts: https://<auth domain>/api/v1
 
 
 ### Endpoints
@@ -852,7 +852,7 @@ The endpoint for all requests starts: https://auth-dev.platypusgranola.com/api/v
 Registering a new user requires that the information passed to the api be in POST.
 
 The endpoint for the call is:
-`https://auth-dev.platypusgranola.com/api/v1/register`
+`https://<auth domain>/api/v1/register`
 
 ##### Accepted parameters
  * __required__
@@ -876,7 +876,7 @@ _note that any fields provided that are not in the list or approved by the datab
 Login for an  existing user requires the same information to be passed in POST like register
 
 The endpoint for the call is:
-`https://auth-dev.platypusgranola.com/api/v1/login`
+`https://<auth domain>/api/v1/login`
 
 ##### Accepted parameters
  * __required__
@@ -900,7 +900,7 @@ _note that any fields provided that are not in the list or approved by the datab
 Resetting a password for an existing user requires that the information passed to the api be in POST as well as a non expired access token sent as the authorization header.
 
 The endpoint for the call is:
-`https://auth-dev.platypusgranola.com/api/v1/resetPassword`
+`https://<auth domain>/api/v1/resetPassword`
 
 ##### Accepted parameters
  * __required__
@@ -927,7 +927,7 @@ Refreshing an access token requires passing a non expired refresh token sent as 
 This endpoint will return a new access token and refresh token as we revoke tokens when they are exchanged for new ones. 
 
 The endpoint for the call is:
-`https://auth-dev.platypusgranola.com/api/v1/refreshToken`
+`https://<auth domain>/api/v1/refreshToken`
 
 ##### Response object
  * if invalid refresh token is provided:
@@ -945,7 +945,7 @@ This route will open the google oauth screen to allow a user to either register 
 _note that if registering with google the user will need to reset their password while signed in to utilize 1st party login_
 
 The endpoint for the call is:
-`https://auth-dev.platypusgranola.com/api/v1/google`
+`https://<auth domain>/api/v1/google`
 
 ##### Response object
  * if google sign in failed:
@@ -963,7 +963,7 @@ This route will open the facebook oauth screen to allow a user to either registe
 _note that if registering with facebook the user will need to reset their password while signed in to utilize 1st party login_
 
 The endpoint for the call is:
-`https://auth-dev.platypusgranola.com/api/v1/facebook`
+`https://<auth domain>/api/v1/facebook`
 
 ##### Response object
  * if facebook sign in failed:
@@ -981,7 +981,7 @@ This route will open the google oauth screen to allow a user to sign in with goo
 _note that if the user registered with google their account is already linked to blueFrame account_
 
 The endpoint for the call is:
-`https://auth-dev.platypusgranola.com/api/v1/linkGoogle?user_id=<user.id>`
+`https://<auth domain>/api/v1/linkGoogle?user_id=<user.id>`
 
 ##### Response object
  * if user does not exist or incorrect info passed:
@@ -999,7 +999,7 @@ This route will open the facebook oauth screen to allow a user to sign in with f
 _note that if the user registered with facebook their account is already linked to blueFrame account_
 
 The endpoint for the call is:
-`https://auth-dev.platypusgranola.com/api/v1/linkFacebook?user_id=<user.id>`
+`https://<auth domain>/api/v1/linkFacebook?user_id=<user.id>`
 
 ##### Response object
  * if user does not exist or incorrect info passed:
@@ -1016,7 +1016,7 @@ The endpoint for the call is:
 This route will return user information if passed a valid access token.
 
 The endpoint for the call is:
-`https://auth-dev.platypusgranola.com/api/v1/me`
+`https://<auth domain>/api/v1/me`
 
 ##### Response object
  * if user does not exist or invalid token passed:
